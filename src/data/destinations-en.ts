@@ -38,8 +38,8 @@ export const destinationsEN: Record<string, DestinationEN> = {
       { name: "Platinum Package", duration: "7 Nights / 8 Days", features: ["Luxury Overwater Suite", "All-Inclusive Meals", "Daily Spa", "All Activities"] },
     ],
   },
-  paris: {
-    name: "Paris",
+  france: {
+    name: "France",
     country: "France",
     tag: "Romantic",
     description: "Paris, the City of Light and Love, is one of the most beautiful and visited cities in the world. It combines rich history, fine art, and world-famous French cuisine.",
@@ -60,8 +60,8 @@ export const destinationsEN: Record<string, DestinationEN> = {
       { name: "Premium Package", duration: "6 Nights / 7 Days", features: ["5-Star Hotel", "Breakfast & Dinner", "All Tours", "Museum Tickets"] },
     ],
   },
-  istanbul: {
-    name: "Istanbul",
+  turkey: {
+    name: "Turkey",
     country: "Turkey",
     tag: "Special Offers",
     description: "Istanbul, the city that bridges two continents — Europe and Asia. Known for its rich Ottoman history, vibrant bazaars, and delicious cuisine.",
@@ -82,8 +82,8 @@ export const destinationsEN: Record<string, DestinationEN> = {
       { name: "Deluxe Package", duration: "6 Nights / 7 Days", features: ["5-Star Sea View Hotel", "Breakfast & Dinner", "Full Tours", "Bosphorus Cruise"] },
     ],
   },
-  bali: {
-    name: "Bali",
+  indonesia: {
+    name: "Indonesia",
     country: "Indonesia",
     tag: "Adventure",
     description: "Bali, the Island of the Gods, is one of the most beautiful islands in the world. Famous for its green rice terraces, ancient Hindu temples, and stunning beaches.",
@@ -286,8 +286,8 @@ export const destinationsEN: Record<string, DestinationEN> = {
       { name: "Complete Package", duration: "8 Nights / 9 Days", features: ["5-Star Hotels", "Half Board", "All Tours & Tickets"] },
     ],
   },
-  dubai: {
-    name: "Dubai",
+  uae: {
+    name: "UAE",
     country: "UAE",
     tag: "Luxury",
     description: "Dubai, the city of the future and luxury, combines iconic skyscrapers, golden deserts, and stunning beaches. A global destination for shopping, entertainment, and adventure.",
@@ -423,6 +423,66 @@ export const destinationsEN: Record<string, DestinationEN> = {
     packages: [
       { name: "Adventure Package", duration: "5 Nights / 6 Days", features: ["4-Star Hotels", "Daily Breakfast", "Private Transfer", "Yala Safari"] },
       { name: "Luxury Package", duration: "7 Nights / 8 Days", features: ["5-Star Boutique Hotels", "Half Board", "All Tours", "Whale Watching Trip"] },
+    ],
+  },
+  "italy-switzerland": {
+    name: "Italy – Switzerland",
+    country: "Italy – Switzerland",
+    tag: "Culture",
+    description: "A trip combining Italy and Switzerland: Milan and Lake Como in Italy, and Lugano and Interlaken in Switzerland, with a self-drive rental car.",
+    highlights: ["Milan", "Lake Como", "Lugano", "Interlaken"],
+    bestTime: "April - June, September - October",
+    currency: "Euro (EUR) / Swiss Franc (CHF)",
+    language: "Italian / German",
+    visa: "Schengen Visa Required",
+    itinerary: [],
+    packages: [
+      { name: "Milan – Lugano – Interlaken – Como", duration: "11 Nights / 12 Days", features: ["Milan: 2 nights", "Lugano: 2 nights", "Interlaken: 3 nights", "Como: 2 nights", "Milan: 2 nights", "Double room with breakfast", "Self-drive rental car - pick-up & drop-off at Milan airport"] },
+    ],
+  },
+  china: {
+    name: "China",
+    country: "China",
+    tag: "Discover",
+    description: "China, a civilization spanning over 5,000 years. From the Great Wall and the Forbidden City in Beijing to the skyscrapers of Shanghai and the magical Zhangjiajie mountains — an experience that blends ancient history with stunning modernity.",
+    highlights: ["The Great Wall of China", "Forbidden City (Beijing)", "The Bund (Shanghai)", "Zhangjiajie Mountains", "Terracotta Army (Xi'an)", "Shanghai Disneyland"],
+    bestTime: "April - May, September - October",
+    currency: "Chinese Yuan (CNY)",
+    language: "Chinese (Mandarin)",
+    visa: "We assist with visa procedures",
+    itinerary: [],
+    packages: [
+      { name: "Shanghai & Hangzhou", duration: "9 Nights", features: ["5 nights Shanghai - 4-star hotel", "3 nights Hangzhou - 5-star hotel", "1 night Shanghai - 4-star hotel", "Breakfast included", "Shanghai airport transfers"] },
+    ],
+  },
+  mauritius: {
+    name: "Mauritius",
+    country: "Mauritius",
+    tag: "Honeymoon",
+    description: "Mauritius, the jewel of the Indian Ocean — a tropical island surrounded by coral reefs and turquoise lagoons. Famous for its white beaches, luxury resorts, and lush volcanic landscapes, it is ideal for honeymooners and families.",
+    highlights: ["Le Morne Mountain", "Seven Coloured Earth (Chamarel)", "Île aux Cerfs", "Swimming with Dolphins", "Black River Gorges National Park", "Grand Baie"],
+    bestTime: "May - December",
+    currency: "Mauritian Rupee (MUR)",
+    language: "English / French / Creole",
+    visa: "Visa on Arrival",
+    itinerary: [],
+    packages: [
+      { name: "Honeymoon Offer", duration: "6 Nights / 7 Days", features: ["So Sofitel Mauritius", "So Suite - garden view facing the sea, with balcony", "Breakfast included", "Daily tours", "Airport reception & farewell", "Internet SIM cards"] },
+    ],
+  },
+  "ski-destinations": {
+    name: "Ski Destinations",
+    country: "Italy",
+    tag: "Winter",
+    description: "Enjoy skiing at the Courmayeur resort in the Italian Alps, at the foot of Mont Blanc, the highest peak in the Alps.",
+    highlights: ["Skiing", "Courmayeur Resort", "Mont Blanc", "The Italian Alps"],
+    bestTime: "December - March",
+    currency: "Euro (EUR)",
+    language: "Italian",
+    visa: "Schengen Visa Required",
+    itinerary: [],
+    packages: [
+      { name: "Courmayeur", duration: "4 Nights", features: ["4-star hotel in Courmayeur", "Breakfast included", "Transfers from/to central Milan"] },
     ],
   },
 };

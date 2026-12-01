@@ -62,10 +62,10 @@ const DestinationsSection = () => {
                   </div>
                 </div>
                 <div className="p-5">
-                  <div className="flex items-center gap-2 text-muted-foreground text-sm mb-2"><MapPin size={14} /><span>{dest.country}</span></div>
+                  {/* <div className="flex items-center gap-2 text-muted-foreground text-sm mb-2"><MapPin size={14} /><span>{dest.country}</span></div> */}
                   <h3 className="text-lg font-bold text-foreground mb-3">{dest.name}</h3>
                   <div className="flex items-center justify-between">
-                    <span className="text-primary font-bold">{dest.packages[0]?.price ? `${t("من", "From")} ${dest.packages[0].price} ${t("ريال", "SAR")}` : ""}</span>
+                    <span className="text-primary font-bold">{dest.packages[0]?.price ? `${t("من", "From")} ${dest.packages[0].price} ${t("ريال", "SAR")}${dest.packages[0].priceUnit === "two" ? ` ${t("للشخصين", "for 2")}` : ""}` : ""}</span>
                     <span className="text-secondary text-sm font-medium group-hover:translate-x-[-4px] transition-transform duration-300 flex items-center gap-1">
                       {t("التفاصيل", "Details")}
                       {language === "ar" ? <ArrowLeft size={14} /> : <ArrowRight size={14} />}

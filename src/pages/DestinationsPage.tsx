@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link } from "react-router-dom";
 import { destinations } from "@/data/destinations";
+import { destinationsEN } from "@/data/destinations-en";
 import { useState } from "react";
 import coverDestinations from "@/assets/cover-destinations.jpg";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -19,23 +20,27 @@ const DestinationsPage = () => {
   const [search, setSearch] = useState("");
   const destNames: Record<string, { name: string; country: string; tag: string; desc: string }> = {
     maldives: { name: "Maldives", country: "Maldives", tag: "Most Popular", desc: "A tropical paradise with crystal-clear waters and luxury overwater villas." },
-    paris: { name: "Paris", country: "France", tag: "Romantic", desc: "The city of lights, love, and world-class cuisine." },
-    istanbul: { name: "Istanbul", country: "Turkey", tag: "Cultural", desc: "Where East meets West — history, bazaars, and stunning mosques." },
-    bali: { name: "Bali", country: "Indonesia", tag: "Tropical", desc: "Island of the Gods with rice terraces, temples, and beaches." },
+    france: { name: "France", country: "France", tag: "Romantic", desc: "The city of lights, love, and world-class cuisine." },
+    turkey: { name: "Turkey", country: "Turkey", tag: "Cultural", desc: "Where East meets West — history, bazaars, and stunning mosques." },
+    indonesia: { name: "Indonesia", country: "Indonesia", tag: "Tropical", desc: "Island of the Gods with rice terraces, temples, and beaches." },
+    mauritius: { name: "Mauritius", country: "Mauritius", tag: "Honeymoon", desc: "Turquoise lagoons, white beaches, and luxury resorts." },
     seychelles: { name: "Seychelles", country: "Seychelles", tag: "Luxury", desc: "Pristine beaches and granite boulders in the Indian Ocean." },
     switzerland: { name: "Switzerland", country: "Switzerland", tag: "Nature", desc: "Alpine scenery, chocolate, and charming villages." },
+    "ski-destinations": { name: "Ski Destinations", country: "Italy", tag: "Winter", desc: "Skiing at Courmayeur in the Italian Alps." },
     spain: { name: "Spain", country: "Spain", tag: "Adventure", desc: "Flamenco, tapas, and vibrant Mediterranean culture." },
+    "italy-switzerland": { name: "Italy – Switzerland", country: "Italy – Switzerland", tag: "Culture", desc: "Milan, Lake Como, Lugano, and Interlaken." },
     georgia: { name: "Georgia", country: "Georgia", tag: "Trending", desc: "Caucasus mountains, ancient churches, and warm hospitality." },
     azerbaijan: { name: "Azerbaijan", country: "Azerbaijan", tag: "Unique", desc: "Land of fire with modern architecture and rich heritage." },
     thailand: { name: "Thailand", country: "Thailand", tag: "Popular", desc: "Golden temples, street food, and tropical islands." },
     malaysia: { name: "Malaysia", country: "Malaysia", tag: "Family", desc: "Modern cities, rainforests, and diverse cuisine." },
     singapore: { name: "Singapore", country: "Singapore", tag: "Modern", desc: "A futuristic city-state with gardens and world-class dining." },
-    dubai: { name: "Dubai", country: "UAE", tag: "Luxury", desc: "Skyscrapers, golden beaches, and luxury shopping." },
+    uae: { name: "UAE", country: "UAE", tag: "Luxury", desc: "Skyscrapers, golden beaches, and luxury shopping." },
     morocco: { name: "Morocco", country: "Morocco", tag: "Exotic", desc: "Colorful souks, Sahara desert, and imperial cities." },
+    china: { name: "China", country: "China", tag: "Discover", desc: "The Great Wall, Beijing, and futuristic Shanghai." },
     japan: { name: "Japan", country: "Japan", tag: "Cultural", desc: "Ancient temples, cherry blossoms, and cutting-edge technology." },
     greece: { name: "Greece", country: "Greece", tag: "Islands", desc: "Stunning islands, ancient ruins, and Mediterranean charm." },
     egypt: { name: "Egypt", country: "Egypt", tag: "Historical", desc: "Pyramids, pharaohs, and the magnificent Nile River." },
-    srilanka: { name: "Sri Lanka", country: "Sri Lanka", tag: "Nature", desc: "Tea plantations, wildlife safaris, and golden beaches." },
+    "sri-lanka": { name: "Sri Lanka", country: "Sri Lanka", tag: "Nature", desc: "Tea plantations, wildlife safaris, and golden beaches." },
   };
 
   const getDestField = (dest: any, field: "name" | "country" | "tag" | "description") => {
@@ -51,7 +56,9 @@ const DestinationsPage = () => {
     const name = getDestField(d, "name").toLowerCase();
     const country = getDestField(d, "country").toLowerCase();
     const tag = getDestField(d, "tag").toLowerCase();
-    return name.includes(q) || country.includes(q) || tag.includes(q) || d.name.toLowerCase().includes(q) || d.country.toLowerCase().includes(q);
+    // Highlights include city names (e.g. Paris, Dubai, Bali), so searching a city still finds its country.
+    const highlights = [...d.highlights, ...(destinationsEN[d.slug]?.highlights ?? [])].join(" ").toLowerCase();
+    return name.includes(q) || country.includes(q) || tag.includes(q) || d.name.toLowerCase().includes(q) || d.country.toLowerCase().includes(q) || highlights.includes(q);
   });
 
   return (
@@ -88,11 +95,11 @@ const DestinationsPage = () => {
                     <div className="absolute bottom-4 right-4 flex items-center gap-1 bg-card/90 backdrop-blur-sm px-2 py-1 rounded-lg"><Star className="text-secondary fill-secondary" size={14} /><span className="text-sm font-medium text-foreground">{dest.rating}</span></div>
                   </div>
                   <div className="p-5">
-                    <div className="flex items-center gap-2 text-muted-foreground text-sm mb-2"><MapPin size={14} /><span>{getDestField(dest, "country")}</span></div>
+                    {/* <div className="flex items-center gap-2 text-muted-foreground text-sm mb-2"><MapPin size={14} /><span>{getDestField(dest, "country")}</span></div> */}
                     <h3 className="text-lg font-bold text-foreground mb-1">{getDestField(dest, "name")}</h3>
                     <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{getDestField(dest, "description")}</p>
                     <div className="flex items-center justify-between">
-                      <span className="text-primary font-bold">{t("من", "From")} {dest.packages[0]?.price} {t("ريال", "SAR")}</span>
+                      <span className="text-primary font-bold">{t("من", "From")} {dest.packages[0]?.price} {t("ريال", "SAR")}{dest.packages[0]?.priceUnit === "two" && ` ${t("للشخصين", "for 2")}`}</span>
                       <span className="text-secondary text-sm font-medium flex items-center gap-1 group-hover:translate-x-[-4px] transition-transform">
                         {t("التفاصيل", "Details")}
                         {language === "ar" ? <ArrowLeft size={14} /> : <ArrowRight size={14} />}

@@ -17,6 +17,9 @@ const Footer = () => {
             <p className="text-sm text-background/50">
               {t("رقم الترخيص: ", "License No: ")}<span className="text-secondary">73103902</span>
             </p>
+            <p className="text-sm text-background/50 mt-1">
+              {t("فئة الترخيص: ", "License Category: ")}<span className="text-secondary">{t("سياحة وسفر عام", "General Travel & Tourism")}</span>
+            </p>
           </div>
 
           <div>

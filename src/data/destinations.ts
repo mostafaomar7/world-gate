@@ -16,6 +16,16 @@ import japanImg from "@/assets/dest-japan.jpg";
 import greeceImg from "@/assets/dest-greece.jpg";
 import egyptImg from "@/assets/dest-egypt.jpg";
 import srilankaImg from "@/assets/dest-srilanka.jpg";
+import italyImg from "@/assets/dest-italy.jpg";
+import chinaImg from "@/assets/dest-china.jpg";
+import mauritiusImg from "@/assets/offer-mauritius.jpg";
+import skiImg from "@/assets/dest-ski-courmayeur.jpg";
+import ski2Img from "@/assets/dest-ski-courmayeur-2.jpg";
+import chinaShanghaiImg from "@/assets/dest-china-shanghai.jpg";
+import chinaHangzhouImg from "@/assets/dest-china-hangzhou.jpg";
+import mauritiusLeMorneImg from "@/assets/dest-mauritius-lemorne.jpg";
+import italyComoImg from "@/assets/dest-italy-como.jpg";
+import switzerlandLuganoImg from "@/assets/dest-switzerland-lugano.jpg";
 
 export interface DestinationPackage {
   name: string;
@@ -23,6 +33,8 @@ export interface DestinationPackage {
   price: string;
   features: string[];
   hotelStars: number;
+  /** "two" = price is for two people (shown as "للشخصين"); default is per person. */
+  priceUnit?: "person" | "two";
 }
 
 export interface DestinationData {
@@ -49,7 +61,7 @@ export const destinations: DestinationData[] = [
     name: "جزر المالديف",
     country: "المالديف",
     image: maldivesImg,
-    gallery: [maldivesImg, seychellesImg],
+    gallery: [maldivesImg],
     rating: 4.9,
     tag: "الأكثر طلباً",
     description: "جزر المالديف هي جنة استوائية تضم أكثر من 1000 جزيرة مرجانية في المحيط الهندي. تشتهر بمياهها الفيروزية الصافية وشواطئها البيضاء الخلابة والفلل المائية الفاخرة.",
@@ -73,11 +85,11 @@ export const destinations: DestinationData[] = [
     ],
   },
   {
-    slug: "paris",
-    name: "باريس",
+    slug: "france",
+    name: "فرنسا",
     country: "فرنسا",
     image: parisImg,
-    gallery: [parisImg, spainImg],
+    gallery: [parisImg],
     rating: 4.8,
     tag: "رومانسية",
     description: "باريس، مدينة النور والحب، واحدة من أجمل مدن العالم وأكثرها زيارة. تجمع بين التاريخ العريق والفن الراقي والمطبخ الفرنسي الشهير.",
@@ -99,8 +111,8 @@ export const destinations: DestinationData[] = [
     ],
   },
   {
-    slug: "istanbul",
-    name: "اسطنبول",
+    slug: "turkey",
+    name: "تركيا",
     country: "تركيا",
     image: istanbulImg,
     gallery: [istanbulImg],
@@ -125,8 +137,8 @@ export const destinations: DestinationData[] = [
     ],
   },
   {
-    slug: "bali",
-    name: "بالي",
+    slug: "indonesia",
+    name: "إندونيسيا",
     country: "إندونيسيا",
     image: baliImg,
     gallery: [baliImg],
@@ -288,7 +300,7 @@ export const destinations: DestinationData[] = [
     name: "جزر سيشل",
     country: "سيشل",
     image: seychellesImg,
-    gallery: [seychellesImg, maldivesImg],
+    gallery: [seychellesImg],
     rating: 4.9,
     tag: "شهر عسل",
     description: "جزر سيشل أرخبيل استوائي في المحيط الهندي يتكون من 115 جزيرة. تشتهر بصخورها الجرانيتية الضخمة وشواطئها البكر.",
@@ -311,11 +323,30 @@ export const destinations: DestinationData[] = [
     ],
   },
   {
+    slug: "mauritius",
+    name: "موريشيوس",
+    country: "موريشيوس",
+    image: mauritiusImg,
+    gallery: [mauritiusImg, mauritiusLeMorneImg],
+    rating: 4.9,
+    tag: "شهر عسل",
+    description: "موريشيوس، جوهرة المحيط الهندي، جزيرة استوائية تحيط بها الشعاب المرجانية والبحيرات الفيروزية. تشتهر بشواطئها البيضاء ومنتجعاتها الفاخرة وطبيعتها البركانية الخضراء، وجهة مثالية لشهر العسل والعائلات.",
+    highlights: ["جبل لو مورن", "أرض الألوان السبعة (شاماريل)", "جزيرة إيل أو سيرف", "السباحة مع الدلافين", "منتزه بلاك ريفر جورجز", "غراند باي"],
+    bestTime: "مايو - ديسمبر",
+    currency: "الروبية الموريشيوسية (MUR)",
+    language: "الإنجليزية / الفرنسية / الكريولية",
+    visa: "تأشيرة عند الوصول",
+    itinerary: [],
+    packages: [
+      { name: "عرض شهر العسل", duration: "6 ليالي / 7 أيام", price: "5,450", features: ["فندق So Sofitel Mauritius", "جناح سو - إطلالة حديقة مواجهة للبحر مع بلكونة", "شامل الإفطار", "جولات يومية", "استقبال وتوديع", "شرائح إنترنت"], hotelStars: 5 },
+    ],
+  },
+  {
     slug: "switzerland",
     name: "سويسرا",
     country: "سويسرا",
     image: switzerlandImg,
-    gallery: [switzerlandImg, spainImg],
+    gallery: [switzerlandImg],
     rating: 4.9,
     tag: "شهر عسل",
     description: "سويسرا، قلب أوروبا، تشتهر بجبال الألب الشاهقة وبحيراتها الصافية ومدنها الأنيقة. وجهة مثالية لشهر العسل والعائلات.",
@@ -338,11 +369,30 @@ export const destinations: DestinationData[] = [
     ],
   },
   {
+    slug: "ski-destinations",
+    name: "وجهات التزلج",
+    country: "إيطاليا",
+    image: skiImg,
+    gallery: [skiImg, ski2Img],
+    rating: 4.9,
+    tag: "شتوية",
+    description: "استمتع بالتزلج على الثلوج في منتجع كورميير بجبال الألب الإيطالية، عند سفح جبل مون بلان أعلى قمة في جبال الألب.",
+    highlights: ["التزلج على الثلوج", "منتجع كورميير", "جبل مون بلان", "جبال الألب الإيطالية"],
+    bestTime: "ديسمبر - مارس",
+    currency: "اليورو (EUR)",
+    language: "الإيطالية",
+    visa: "تأشيرة شنغن مطلوبة",
+    itinerary: [],
+    packages: [
+      { name: "كورميير", duration: "4 ليالي", price: "8,500", priceUnit: "two", features: ["فندق 4 نجوم في كورميير", "شامل الإفطار", "التنقل من وإلى وسط ميلان"], hotelStars: 4 },
+    ],
+  },
+  {
     slug: "spain",
     name: "إسبانيا",
     country: "إسبانيا",
     image: spainImg,
-    gallery: [spainImg, parisImg],
+    gallery: [spainImg],
     rating: 4.7,
     tag: "ثقافة",
     description: "إسبانيا بلد الفلامنكو والعمارة الإسلامية. من برشلونة الحديثة إلى غرناطة الأندلسية، رحلة عبر التاريخ والفن.",
@@ -365,8 +415,27 @@ export const destinations: DestinationData[] = [
     ],
   },
   {
-    slug: "dubai",
-    name: "دبي",
+    slug: "italy-switzerland",
+    name: "إيطاليا – سويسرا",
+    country: "إيطاليا – سويسرا",
+    image: italyImg,
+    gallery: [italyImg, italyComoImg, switzerlandLuganoImg],
+    rating: 4.8,
+    tag: "ثقافة",
+    description: "رحلة تجمع بين إيطاليا وسويسرا: ميلان وبحيرة كومو في إيطاليا، ولوجانو وإنترلاكن في سويسرا، بسيارة إيجار وقيادة شخصية.",
+    highlights: ["ميلان", "بحيرة كومو", "لوجانو", "إنترلاكن"],
+    bestTime: "أبريل - يونيو، سبتمبر - أكتوبر",
+    currency: "اليورو (EUR) / الفرنك السويسري (CHF)",
+    language: "الإيطالية / الألمانية",
+    visa: "تأشيرة شنغن مطلوبة",
+    itinerary: [],
+    packages: [
+      { name: "ميلان – لوجانو – إنترلاكن – كومو", duration: "11 ليلة / 12 يوم", price: "6,590", features: ["ميلان: ليلتين", "لوجانو: ليلتين", "إنترلاكن: 3 ليالي", "كومو: ليلتين", "ميلان: ليلتين", "غرفة زوجية بالإفطار", "سيارة إيجار قيادة شخصية - استلام وتسليم مطار ميلان"], hotelStars: 5 },
+    ],
+  },
+  {
+    slug: "uae",
+    name: "الإمارات",
     country: "الإمارات",
     image: dubaiImg,
     gallery: [dubaiImg],
@@ -444,6 +513,25 @@ export const destinations: DestinationData[] = [
     packages: [
       { name: "باقة اليابان الكلاسيكية", duration: "6 ليالي / 7 أيام", price: "11,500", features: ["فنادق 4 نجوم", "إفطار يومي", "قطار JR Pass", "جولات مع مرشد"], hotelStars: 4 },
       { name: "باقة اليابان الشاملة", duration: "9 ليالي / 10 أيام", price: "17,800", features: ["فنادق 5 نجوم + ريوكان", "نصف إقامة", "جميع الجولات", "تجربة كيمونو"], hotelStars: 5 },
+    ],
+  },
+  {
+    slug: "china",
+    name: "الصين",
+    country: "الصين",
+    image: chinaImg,
+    gallery: [chinaImg, chinaShanghaiImg, chinaHangzhouImg],
+    rating: 4.7,
+    tag: "اكتشف",
+    description: "الصين، حضارة تمتد لأكثر من 5000 عام. من سور الصين العظيم والمدينة المحرمة في بكين إلى ناطحات سحاب شنغهاي وجبال تشانغجياجيه الساحرة، تجربة تجمع بين التاريخ العريق والحداثة المذهلة.",
+    highlights: ["سور الصين العظيم", "المدينة المحرمة (بكين)", "كورنيش البوند (شنغهاي)", "جبال تشانغجياجيه", "جيش التيراكوتا (شيآن)", "ديزني لاند شنغهاي"],
+    bestTime: "أبريل - مايو، سبتمبر - أكتوبر",
+    currency: "اليوان الصيني (CNY)",
+    language: "الصينية (الماندرين)",
+    visa: "نساعدك في إجراءات التأشيرة",
+    itinerary: [],
+    packages: [
+      { name: "شنغهاي وهانزو", duration: "9 ليالي", price: "4,800", priceUnit: "two", features: ["5 ليالي شنغهاي - فندق 4 نجوم", "3 ليالي هانزو - فندق 5 نجوم", "ليلة شنغهاي - فندق 4 نجوم", "شامل الإفطار", "التنقل من وإلى مطار شنغهاي"], hotelStars: 5 },
     ],
   },
   {
@@ -528,5 +616,13 @@ export const destinations: DestinationData[] = [
     ],
   },
 ];
+
+// Old city-based slugs, kept so existing links and search results redirect to the country page.
+export const legacyDestinationSlugs: Record<string, string> = {
+  paris: "france",
+  istanbul: "turkey",
+  bali: "indonesia",
+  dubai: "uae",
+};
 
 export const getDestinationBySlug = (slug: string) => destinations.find((d) => d.slug === slug);

@@ -1,8 +1,8 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
-import { getDestinationBySlug } from "@/data/destinations";
+import { getDestinationBySlug, legacyDestinationSlugs } from "@/data/destinations";
 import { destinationsEN } from "@/data/destinations-en";
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
@@ -25,7 +25,10 @@ const DestinationDetailPage = () => {
   const dest = getDestinationBySlug(slug || "");
   const [activePackage, setActivePackage] = useState(0);
 
-  if (!dest) return <NotFound />;
+  if (!dest) {
+    const canonical = legacyDestinationSlugs[slug || ""];
+    return canonical ? <Navigate to={`/destination/${canonical}`} replace /> : <NotFound />;
+  }
 
   const en = language === "en" ? destinationsEN[dest.slug] : null;
 
@@ -44,13 +47,16 @@ const DestinationDetailPage = () => {
   const getPackageDuration = (i: number) => en?.packages[i]?.duration || dest.packages[i]?.duration;
   const getPackageFeatures = (i: number) => en?.packages[i]?.features || dest.packages[i]?.features;
 
+  const isForTwo = (i: number) => dest.packages[i]?.priceUnit === "two";
+
   const buildPackageWaLink = () => {
     const pkg = dest.packages[activePackage];
+    const forTwo = isForTwo(activePackage);
     const pkgName = getPackageName(activePackage);
     const pkgDuration = getPackageDuration(activePackage);
     const text = t(
-      `مرحباً، أرغب بحجز رحلة إلى ${name} - باقة ${pkgName} (${pkgDuration}) بسعر ${pkg?.price?.toLocaleString?.() ?? pkg?.price} ر.س للشخص`,
-      `Hello, I'd like to book a trip to ${name} - ${pkgName} package (${pkgDuration}) at ${pkg?.price?.toLocaleString?.() ?? pkg?.price} SAR per person`,
+      `مرحباً، أرغب بحجز رحلة إلى ${name} - باقة ${pkgName} (${pkgDuration}) بسعر ${pkg?.price?.toLocaleString?.() ?? pkg?.price} ر.س ${forTwo ? "للشخصين" : "للشخص"}`,
+      `Hello, I'd like to book a trip to ${name} - ${pkgName} package (${pkgDuration}) at ${pkg?.price?.toLocaleString?.() ?? pkg?.price} SAR ${forTwo ? "for two people" : "per person"}`,
     );
     return `https://wa.me/966112200396?text=${encodeURIComponent(text)}`;
   };
@@ -126,7 +132,7 @@ const DestinationDetailPage = () => {
                     <motion.div key={pkg.name} custom={i} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} onClick={() => setActivePackage(i)} className={`cursor-pointer rounded-2xl p-5 border-2 transition-all duration-300 ${activePackage === i ? "border-primary bg-primary/5 shadow-md" : "border-border bg-card hover:border-primary/30"}`}>
                       <div className="flex justify-between items-start mb-3">
                         <div><h4 className="font-bold text-foreground">{getPackageName(i)}</h4><p className="text-sm text-muted-foreground">{getPackageDuration(i)}</p><div className="flex gap-0.5 mt-1">{[...Array(pkg.hotelStars)].map((_,s)=><Star key={s} className="text-secondary fill-secondary" size={12}/>)}</div></div>
-                        <div className="text-left"><p className="text-2xl font-bold text-primary">{pkg.price}</p><p className="text-xs text-muted-foreground">{t("ر.س / للشخص", "SAR / person")}</p></div>
+                        <div className="text-left"><p className="text-2xl font-bold text-primary">{pkg.price}</p><p className="text-xs text-muted-foreground">{isForTwo(i) ? t("ر.س / للشخصين", "SAR / 2 people") : t("ر.س / للشخص", "SAR / person")}</p></div>
                       </div>
                       <div className="flex flex-wrap gap-1.5">{getPackageFeatures(i).map((f)=><span key={f} className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full">{f}</span>)}</div>
                     </motion.div>
@@ -142,7 +148,7 @@ const DestinationDetailPage = () => {
         </div>
       </section>
 
-      <section className="section-padding bg-muted/30">
+      {itinerary.length > 0 && <section className="section-padding bg-muted/30">
         <div className="container-custom">
           <Section className="text-center mb-12"><h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{t("برنامج ", "Trip ")}<span className="text-primary">{t("الرحلة", "Itinerary")}</span></h2><p className="text-muted-foreground">{t("خطة يومية مقترحة لرحلتك", "Suggested daily plan for your trip")}</p></Section>
           <div className="max-w-3xl mx-auto">
@@ -154,7 +160,7 @@ const DestinationDetailPage = () => {
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
       <section className="py-16 bg-gradient-to-l from-primary to-primary-dark text-primary-foreground">
         <div className="container-custom text-center">

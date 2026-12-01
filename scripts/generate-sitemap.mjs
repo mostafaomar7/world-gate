@@ -5,9 +5,10 @@ import { resolve } from "path";
 const BASE_URL = "https://worldgateksa.lovable.app";
 
 const destinationSlugs = [
-  "maldives", "paris", "istanbul", "bali", "georgia", "thailand",
-  "malaysia", "singapore", "azerbaijan", "seychelles", "switzerland",
-  "spain", "dubai", "morocco", "japan", "greece", "egypt", "sri-lanka",
+  "maldives", "france", "turkey", "indonesia", "georgia", "thailand",
+  "malaysia", "singapore", "azerbaijan", "seychelles", "mauritius", "switzerland",
+  "ski-destinations", "spain", "italy-switzerland", "uae", "morocco", "japan", "china",
+  "greece", "egypt", "sri-lanka",
 ];
 
 const visaSlugs = [

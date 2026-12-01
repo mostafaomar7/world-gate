@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { Award, Trophy } from "lucide-react";
 import award2024 from "@/assets/award-minor-2024.png";
 import award2025 from "@/assets/award-minor-2025.png";
+import awardIhgRedSea2026 from "@/assets/award-ihg-redsea-2026.jpg";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const container = { hidden: {}, visible: { transition: { staggerChildren: 0.2 } } };
@@ -16,6 +17,7 @@ const AwardsSection = () => {
   const awards = [
     { image: award2024, title: "Minor Hotels 2024 Award", description: t("تكريم لدعمنا وشراكتنا المتميزة مع مجموعة ماينور للفنادق", "Recognition for our outstanding support and partnership with Minor Hotels"), year: "2024" },
     { image: award2025, title: "Minor Hotels 2025 Award", description: t("جائزة التقدير من ماينور للفنادق في حفل الشرق الأوسط", "Appreciation award from Minor Hotels at the Middle East ceremony"), year: "2025" },
+    { image: awardIhgRedSea2026, title: "InterContinental The Red Sea 2026 Appreciation", description: t("جائزة التقدير من فندق إنتركونتيننتال البحر الأحمر - أحد فنادق مجموعة IHG", "Appreciation award from InterContinental The Red Sea Resort - part of the IHG Hotels & Resorts group"), year: "2026" },
   ];
 
   return (
@@ -38,9 +40,9 @@ const AwardsSection = () => {
           </p>
         </motion.div>
 
-        <motion.div variants={container} initial="hidden" animate={isInView ? "visible" : "hidden"} className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <motion.div variants={container} initial="hidden" animate={isInView ? "visible" : "hidden"} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {awards.map((award) => (
-            <motion.div key={award.year} variants={cardItem} whileHover={{ y: -8, boxShadow: "0 20px 40px rgba(0,0,0,0.1)" }} className="bg-card rounded-2xl p-8 shadow-md border border-border hover:border-secondary/40 transition-all duration-300 text-center group">
+            <motion.div key={award.title} variants={cardItem} whileHover={{ y: -8, boxShadow: "0 20px 40px rgba(0,0,0,0.1)" }} className="bg-card rounded-2xl p-8 shadow-md border border-border hover:border-secondary/40 transition-all duration-300 text-center group">
               <div className="relative mx-auto mb-6 h-[320px] flex items-center justify-center">
                 <img src={award.image} alt={award.title} className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500" />
               </div>

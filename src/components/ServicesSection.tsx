@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Stamp, Hotel, Plane, Package, Building2, HeartHandshake } from "lucide-react";
+import { Stamp, Hotel, Plane, Package, Building2, HeartHandshake, Bus, TrainFront, Car } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -12,6 +12,9 @@ const ServicesSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
+  // Services without a dedicated page open a WhatsApp inquiry with a pre-filled message.
+  const waLink = (ar: string, en: string) => `https://wa.me/966112200396?text=${encodeURIComponent(t(ar, en))}`;
+
   const services = [
     { icon: Plane, title: t("حجز الطيران", "Flight Booking"), description: t("أفضل الأسعار لتذاكر الطيران مع جميع شركات الطيران العالمية والمحلية", "Best prices for flight tickets with all international and local airlines"), color: "primary", link: "/flights" },
     { icon: Stamp, title: t("خدمات التأشيرات", "Visa Services"), description: t("نوفر لكم خدمات استخراج التأشيرات لجميع دول العالم بسرعة واحترافية", "We provide visa processing services for all countries quickly and professionally"), color: "secondary", link: "/visa" },
@@ -19,6 +22,9 @@ const ServicesSection = () => {
     { icon: Package, title: t("الباقات السياحية", "Tour Packages"), description: t("باقات سياحية متكاملة تشمل الإقامة والتنقل والأنشطة السياحية", "Complete tour packages including accommodation, transport, and activities"), color: "secondary", link: "/offers" },
     { icon: Building2, title: t("سفر الشركات", "Corporate Travel"), description: t("حلول متكاملة لسفر رجال الأعمال والشركات بأعلى معايير الجودة", "Comprehensive solutions for business travel with the highest quality standards"), color: "primary", link: "/corporate" },
     { icon: HeartHandshake, title: t("رحلات شهر العسل", "Honeymoon Trips"), description: t("رحلات رومانسية مميزة للعرسان في أجمل الوجهات حول العالم", "Special romantic trips for newlyweds to the most beautiful destinations worldwide"), color: "secondary", link: "/honeymoon" },
+    { icon: Bus, title: t("خدمات التنقلات", "Transfer Services"), description: t("تنقلات مريحة وآمنة داخل المملكة وخارجها، من وإلى المطارات والفنادق وبين المدن", "Comfortable and safe transfers inside and outside the Kingdom, to and from airports, hotels, and between cities"), color: "primary", link: waLink("مرحباً، أرغب بالاستفسار عن خدمات التنقلات داخل أو خارج المملكة.", "Hello, I would like to inquire about transfer services inside or outside the Kingdom.") },
+    { icon: TrainFront, title: t("حجز القطارات", "Train Booking"), description: t("حجز تذاكر القطارات حول العالم، من قطار الحرمين إلى القطارات السريعة في أوروبا وآسيا", "Train ticket booking worldwide, from the Haramain train to high-speed trains across Europe and Asia"), color: "secondary", link: waLink("مرحباً، أرغب بحجز تذاكر قطار.", "Hello, I would like to book train tickets.") },
+    { icon: Car, title: t("تأجير السيارات", "Car Rental"), description: t("تأجير سيارات بمختلف الفئات مع سائق أو بدون سائق، داخل المملكة وفي وجهتك حول العالم", "Car rental in all categories, with or without a driver, inside the Kingdom and at your destination worldwide"), color: "primary", link: waLink("مرحباً، أرغب بالاستفسار عن تأجير سيارة (مع سائق / بدون سائق).", "Hello, I would like to inquire about car rental (with / without a driver).") },
   ];
 
   return (
@@ -40,7 +46,7 @@ const ServicesSection = () => {
         <motion.div variants={container} initial="hidden" animate={isInView ? "visible" : "hidden"} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service) => (
             <motion.div key={service.title} variants={cardVariant} whileHover={{ y: -8, transition: { duration: 0.3 } }}>
-              <Link to={service.link} className="block h-full">
+              <Link to={service.link} {...(service.link.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="block h-full">
                 <div className="group bg-card rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300 border border-border hover:border-primary/30 h-full">
                   <motion.div whileHover={{ scale: 1.15, rotate: 5 }} transition={{ type: "spring", stiffness: 300 }} className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-6 ${service.color === "primary" ? "bg-primary/10 text-primary" : "bg-secondary/10 text-secondary"}`}>
                     <service.icon size={32} />
